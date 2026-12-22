@@ -34,6 +34,14 @@ void
 WriteFile(const Plane &plane, Path path);
 
 /**
+ * Resolve a model-named profile in the OpenGlide part of the aircraft
+ * library. A file for a different model is left in place.
+ * Throws if no path is available.
+ */
+AllocatedPath
+ImportedProfilePath(const char *type);
+
+/**
  * Search .xcp files in the data directory for a plane matching
  * the given registration.
  *

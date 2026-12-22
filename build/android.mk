@@ -51,21 +51,21 @@ MANIFEST_TEMPLATE = android/AndroidManifest.xml.template
 # Determine package name for manifest based on build flags
 # Priority: FOSS > PLAY > TESTING > default
 ifeq ($(FOSS),y)
-MANIFEST_PACKAGE = org.xcsoar.foss
+MANIFEST_PACKAGE = org.openglide.nav
 MANIFEST_APP_LABEL = @string/app_name
 else ifeq ($(PLAY),y)
-MANIFEST_PACKAGE = org.xcsoar.play
+MANIFEST_PACKAGE = org.openglide.nav.play
 MANIFEST_APP_LABEL = @string/app_name
 else ifeq ($(TESTING),y)
-MANIFEST_PACKAGE = org.xcsoar.testing
+MANIFEST_PACKAGE = org.openglide.nav.testing
 MANIFEST_APP_LABEL = @string/app_name_testing
 else
-MANIFEST_PACKAGE = org.xcsoar
+MANIFEST_PACKAGE = org.openglide.nav
 MANIFEST_APP_LABEL = @string/app_name
 endif
 
 # Set XCSOAR_TESTING based on package name (for red resources in testing builds)
-ifeq ($(MANIFEST_PACKAGE),org.xcsoar.testing)
+ifeq ($(MANIFEST_PACKAGE),org.openglide.nav.testing)
   TARGET_CPPFLAGS += -DXCSOAR_TESTING
 endif
 
@@ -197,7 +197,7 @@ JAVA_SOURCES := \
 
 # Images
 # Use red icon only for testing package (check package name, not just TESTING flag)
-ifeq ($(MANIFEST_PACKAGE),org.xcsoar.testing)
+ifeq ($(MANIFEST_PACKAGE),org.openglide.nav.testing)
 ICON_SVG = $(topdir)/Data/graphics/logo_red.svg
 else
 ICON_SVG = $(topdir)/Data/graphics/logo.svg

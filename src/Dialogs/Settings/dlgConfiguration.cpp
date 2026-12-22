@@ -83,6 +83,7 @@
 #endif
 
 #include "Panels/WeGlideConfigPanel.hpp"
+#include "OpenGlide/OpenGlide.hpp"
 #ifdef HAVE_HTTP
 #include "Panels/SoaringScoringConfigPanel.hpp"
 #endif
@@ -175,6 +176,7 @@ static constexpr TabMenuPage online_pages[] = {
 #endif
   { "WeGlide", CreateWeGlideConfigPanel },
 #ifdef HAVE_HTTP
+  { "OpenGlide", OpenGlide::CreatePanel },
   { "SoaringScoring", CreateSoaringScoringConfigPanel },
 #endif
 #ifdef HAVE_TRACKING

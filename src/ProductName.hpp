@@ -31,7 +31,7 @@
 
 /* HTTPS URLs for --help footers, credits, etc. */
 #ifndef PRODUCT_WEB_SITE_URL
-#define PRODUCT_WEB_SITE_URL "https://openglide.org/"
+#define PRODUCT_WEB_SITE_URL "https://openglide.ai/"
 #endif
 
 #ifndef PRODUCT_BUGS_URL

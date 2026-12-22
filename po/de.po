@@ -12987,3 +12987,246 @@ msgstr ""
 
 msgid "[DEL]"
 msgstr "[ENTF]"
+
+msgid "OpenGlide disconnected"
+msgstr "Verbindung zu OpenGlide getrennt"
+
+msgid "New task in Nav / OpenGlide"
+msgstr "Neue Aufgabe unter Nav / OpenGlide"
+
+msgid "Route suggestion in Nav / OpenGlide"
+msgstr "Routenvorschlag unter Nav / OpenGlide"
+
+msgid "Send a plan from the OpenGlide map first."
+msgstr "Sende zuerst einen Plan von der OpenGlide-Karte."
+
+msgid "Replace the task? Check aircraft, ballast and sectors separately."
+msgstr "Aufgabe ersetzen? Prüfe Flugzeug, Ballast und Sektoren separat."
+
+msgid "Load task"
+msgstr "Aufgabe laden"
+
+msgid "OpenGlide task loaded"
+msgstr "OpenGlide-Aufgabe geladen"
+
+msgid "Load task and aircraft settings?"
+msgstr "Aufgabe und Flugzeugeinstellungen übernehmen?"
+
+msgid "No offline map for the full OpenGlide route"
+msgstr "Keine Offlinekarte für die gesamte OpenGlide-Route verfügbar"
+
+msgid "OpenGlide airspace files unavailable"
+msgstr "OpenGlide-Luftraumdateien nicht verfügbar"
+
+msgid "OpenGlide offline data download failed"
+msgstr "OpenGlide-Offlinedaten konnten nicht geladen werden"
+
+msgid "No matching OpenGlide task"
+msgstr "Keine passende OpenGlide-Aufgabe"
+
+msgid "Live updates disabled"
+msgstr "Live-Updates deaktiviert"
+
+msgid "No current update. Check GPS and internet."
+msgstr "Keine aktuellen Daten. Prüfe GPS und Internet."
+
+msgid "Time since last update:"
+msgstr "Zeit seit dem letzten Update:"
+
+msgid "Update age:"
+msgstr "Alter des Updates:"
+
+msgid "Weather unavailable"
+msgstr "Wetterdaten nicht verfügbar"
+
+msgid "Forecast download age:"
+msgstr "Alter des Prognose-Downloads:"
+
+msgid "Planning forecast"
+msgstr "Wetter der Planung"
+
+msgid "Planned climb areas"
+msgstr "Geplante Steigbereiche"
+
+msgid "No planned climb areas"
+msgstr "Keine geplanten Steigbereiche"
+
+msgid "Peak forecast climb"
+msgstr "Stärkstes erwartetes Steigen"
+
+msgid "Check for new task"
+msgstr "Nach neuer Aufgabe suchen"
+
+msgid "Estimated gain:"
+msgstr "Geschätzter Zeitgewinn:"
+
+msgid "Valid for:"
+msgstr "Gültig für:"
+
+msgid "Check terrain, airspace and weather independently."
+msgstr "Prüfe Gelände, Luftraum und Wetter unabhängig."
+
+msgid "Set and lock AAT target"
+msgstr "AAT-Ziel setzen und fixieren"
+
+msgid "Show route"
+msgstr "Route anzeigen"
+
+msgid "Suggestion expired"
+msgstr "Vorschlag abgelaufen"
+
+msgid "Connect in Settings / Services / OpenGlide."
+msgstr "Unter Konfiguration / Dienste / OpenGlide verbinden."
+
+msgid "Check connection, task and local storage."
+msgstr "Prüfe Verbindung, Aufgabe und lokalen Speicher."
+
+msgid "Approve this code on the OpenGlide map under Settings / Connections within five minutes. Then press Done."
+msgstr "Bestätige diesen Code innerhalb von fünf Minuten auf der OpenGlide-Karte unter Einstellungen / Verbindungen. Drücke dann auf Fertig."
+
+msgid "Enter the HTTPS address of your OpenGlide server."
+msgstr "Gib die HTTPS-Adresse deines OpenGlide-Servers ein."
+
+msgid "Waiting for approval"
+msgstr "Warte auf Bestätigung"
+
+msgid "Connected. Load your task in Nav / OpenGlide."
+msgstr "Verbunden. Lade deine Aufgabe unter Nav / OpenGlide."
+
+msgid "Disconnect OpenGlide and remove saved access?"
+msgstr "OpenGlide trennen und gespeicherten Zugang entfernen?"
+
+msgid "Revoke this device on the OpenGlide map too."
+msgstr "Widerrufe den Zugriff auch auf der OpenGlide-Karte."
+
+msgid "Check server, connection and pairing code."
+msgstr "Prüfe Server, Verbindung und Kopplungscode."
+
+msgid "HTTPS address without path"
+msgstr "HTTPS-Adresse ohne Pfad"
+
+msgid "Connect"
+msgstr "Verbinden"
+
+msgid "Share position in flight"
+msgstr "Position im Flug teilen"
+
+msgid "Every 90 seconds, send GPS position, altitude, speed, track, wind, MacCready and task progress to OpenGlide."
+msgstr "Sendet alle 90 Sekunden GPS-Position, Höhe, Geschwindigkeit, Kurs über Grund, Wind, MacCready und Aufgabenfortschritt an OpenGlide."
+
+msgid "Precipitation"
+msgstr "Niederschlag"
+
+msgid "Show forecast precipitation outlines."
+msgstr "Umrisse der prognostizierten Niederschlagsgebiete anzeigen."
+
+msgid "OGN thermals"
+msgstr "OGN-Thermik"
+
+msgid "Recent climbs © Open Glider Network (ODbL 1.0)."
+msgstr "Aktuelle Steigwerte © Open Glider Network (ODbL 1.0)."
+
+msgid "Route suggestions"
+msgstr "Routenvorschläge"
+
+msgid "Preview route changes. AAT targets require confirmation."
+msgstr "Routenänderungen als Vorschau anzeigen. AAT-Ziele erfordern eine Bestätigung."
+
+msgid "Cannot save OpenGlide settings."
+msgstr "OpenGlide-Einstellungen konnten nicht gespeichert werden."
+
+msgid "OpenGlide"
+msgstr "OpenGlide"
+
+msgid "Route could not be evaluated"
+msgstr "Route konnte nicht bewertet werden"
+
+msgid "Finish not reached in simulation"
+msgstr "Ziel in der Simulation nicht erreicht"
+
+msgid "Finish not reached in weaker weather"
+msgstr "Bei schwächerem Wetter wird das Ziel in der Simulation nicht erreicht"
+
+msgid "Rest flight requires an active task leg"
+msgstr "Die Restflug-Simulation startet nach dem Aufgabenstart"
+
+msgid "Route suggestions are disabled"
+msgstr "Routenvorschläge sind deaktiviert"
+
+msgid "Calculating the rest of the flight…"
+msgstr "Restflug wird berechnet …"
+
+msgid "Using a saved forecast"
+msgstr "Gespeicherte Prognose wird verwendet"
+
+msgid "Position used:"
+msgstr "GPS-Position vor"
+
+msgid "Current route"
+msgstr "Aktuelle Route"
+
+msgid "Proposed route"
+msgstr "Vorgeschlagene Route"
+
+msgid "Route already accepted or expired"
+msgstr "Vorschlag übernommen oder abgelaufen"
+
+msgid "No better route found"
+msgstr "Keine bessere Route gefunden"
+
+msgid "Terrain coverage unavailable"
+msgstr "Geländedaten decken den Restflug nicht ab"
+
+msgid "Server busy. Retrying shortly."
+msgstr "Server ausgelastet. Neuer Versuch in Kürze."
+
+msgid "Rest flight calculation unavailable"
+msgstr "Restflug-Simulation nicht verfügbar"
+
+msgid "No rest flight calculation yet"
+msgstr "Noch keine Restflug-Simulation"
+
+msgid "Accept route"
+msgstr "Akzeptieren"
+
+msgid "Update now"
+msgstr "Jetzt aktualisieren"
+
+msgid "Measuring climb…"
+msgstr "Steigen wird gemessen …"
+
+msgid "Outside a planned climb area"
+msgstr "Außerhalb des Plan-Steigbereichs"
+
+msgid "Forecast climb area"
+msgstr "Prognose-Steigbereich"
+
+msgid "Limited reserve in plan"
+msgstr "Reserve laut Plan knapp"
+
+msgid "Plan climb"
+msgstr "Kurbeln laut Plan"
+
+msgid "Planned exit"
+msgstr "Planausstieg"
+
+msgid "To planned exit"
+msgstr "Bis zur Ausstiegshöhe"
+
+msgid "Planned exit height reached"
+msgstr "Plan-Ausstiegshöhe erreicht"
+
+msgid "Model glide reserve"
+msgstr "Gleitreserve laut Modell"
+
+msgid "Climb below plan"
+msgstr "Steigen unter Planwert"
+
+msgid "Observed / forecast climb"
+msgstr "Steigen gemessen / Prognose"
+
+msgid "Climb assumption"
+msgstr "Thermikfaktor"
+
+msgid "Preview route changes. Recent climbs help adjust the forecast."
+msgstr "Routenvorschläge anzeigen. Jüngste Bärte werden für die Thermik-Korrektur übertragen."

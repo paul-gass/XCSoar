@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "Geo/GeoBounds.hpp"
 #include "util/StaticString.hxx"
 #include "FileType.hpp"
 #include "time/BrokenDate.hpp"
@@ -37,6 +38,7 @@ struct AvailableFile {
   FileType type;
 
   BrokenDate update_date;
+  GeoBounds bounds = GeoBounds::Invalid();
 
   /**
   * The SHA256 hash of the contents of this file.
@@ -67,6 +69,7 @@ struct AvailableFile {
     area.clear();
     type = FileType::UNKNOWN;
     update_date = BrokenDate::Invalid();
+    bounds.SetInvalid();
     sha256_hash.fill(std::byte{0});
   }
 

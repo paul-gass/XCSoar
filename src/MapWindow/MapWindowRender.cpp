@@ -9,6 +9,7 @@
 #include "Weather/Rasp/RaspStore.hpp"
 #ifdef HAVE_HTTP
 #include "DataGlobals.hpp"
+#include "OpenGlide/WeatherLayer.hpp"
 #include "Weather/SkySight/SkySightClient.hpp"
 #endif
 #include "Topography/CachedTopographyRenderer.hpp"
@@ -261,6 +262,13 @@ MapWindow::Render(Canvas &canvas, const PixelRect &rc) noexcept
 
   //////////////////////////////////////////////// airspace
 
+#ifdef HAVE_HTTP
+  const bool draw_task_legs = !OpenGlide::DrawOverlays(canvas, render_projection,
+                                                      look);
+#else
+  constexpr bool draw_task_legs = true;
+#endif
+
   // Render airspace
   draw_sw.Mark("RenderAirspace");
   RenderAirspace(canvas);
@@ -277,7 +285,7 @@ MapWindow::Render(Canvas &canvas, const PixelRect &rc) noexcept
   DrawContest(canvas);
 
   draw_sw.Mark("DrawTask");
-  DrawTask(canvas);
+  DrawTask(canvas, draw_task_legs);
 
   draw_sw.Mark("DrawWaypoints");
   DrawWaypoints(canvas);
@@ -325,6 +333,10 @@ MapWindow::Render(Canvas &canvas, const PixelRect &rc) noexcept
 
   // Render compass
   DrawCompass(canvas, hud_rc);
+
+#ifdef HAVE_HTTP
+  OpenGlide::DrawClimbStatus(canvas, hud_rc, look);
+#endif
 
   //////////////////////////////////////////////// traffic
   // Draw traffic

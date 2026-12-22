@@ -394,6 +394,15 @@ TEST_SOARING_SCORING_SOURCES = \
 TEST_SOARING_SCORING_DEPENDS = JSON UTIL
 $(eval $(call link-program,TestSoaringScoring,TEST_SOARING_SCORING))
 
+TEST_NAMES += TestOpenGlide
+
+TEST_OPEN_GLIDE_SOURCES = \
+	$(SRC)/OpenGlide/PlanImport.cpp \
+	$(TEST_SRC_DIR)/tap.c \
+	$(TEST_SRC_DIR)/TestOpenGlide.cpp
+TEST_OPEN_GLIDE_DEPENDS = JSON GEO MATH UTIL
+$(eval $(call link-program,TestOpenGlide,TEST_OPEN_GLIDE))
+
 TEST_NAMES += TestWeatherUIState
 
 TEST_WEATHER_UI_STATE_SOURCES = \
@@ -740,6 +749,7 @@ TEST_AAT_POINT_DEPENDS = TASK ROUTE GLIDE WAYPOINT GEO TIME MATH UTIL
 $(eval $(call link-program,TestAATPoint,TEST_AAT_POINT))
 
 TEST_TASK_SAVE_SOURCES = \
+	$(SRC)/OpenGlide/TaskBridge.cpp \
 	$(SRC)/LocalPath.cpp \
 	$(SRC)/Engine/Util/Gradient.cpp \
 	$(SRC)/XML/Node.cpp \

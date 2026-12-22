@@ -23,7 +23,7 @@ TaskRenderer::Draw(const AbortTask &task) noexcept
 }
 
 void 
-TaskRenderer::Draw(const OrderedTask &task) noexcept
+TaskRenderer::Draw(const OrderedTask &task, bool draw_legs) noexcept
 {
   tpv.SetBoundingBox(task.GetTaskProjection().Project(screen_bounds));
   tpv.SetActiveIndex(task.GetActiveIndex());
@@ -31,6 +31,8 @@ TaskRenderer::Draw(const OrderedTask &task) noexcept
     tpv.ResetIndex();
 
     const auto layer = static_cast<TaskPointRenderer::Layer>(i);
+    if (!draw_legs && layer == TaskPointRenderer::Layer::LEG)
+      continue;
     if (layer != TaskPointRenderer::Layer::SYMBOLS &&
         layer != TaskPointRenderer::Layer::LEG) {
       tpv.SetModeOptional(true);

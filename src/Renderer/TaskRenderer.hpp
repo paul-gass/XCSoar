@@ -23,6 +23,6 @@ public:
 
   void Draw(const TaskInterface &task) noexcept;
   void Draw(const AbortTask &task) noexcept;
-  void Draw(const OrderedTask &task) noexcept;
+  void Draw(const OrderedTask &task, bool draw_legs = true) noexcept;
   void Draw(const GotoTask &task) noexcept;
 };

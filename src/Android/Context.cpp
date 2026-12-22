@@ -9,7 +9,8 @@
 #include "system/Path.hpp"
 
 static Java::TrivialClass cls;
-static jmethodID getExternalFilesDir_method,
+static jmethodID getNoBackupFilesDir_method,
+  getExternalFilesDir_method,
   getExternalFilesDirs_method,
   getExternalMediaDirs_method,
   getExternalCacheDir_method,
@@ -20,6 +21,8 @@ Context::Initialise(JNIEnv *env) noexcept
 {
   cls.Find(env, "android/content/Context");
 
+  getNoBackupFilesDir_method = env->GetMethodID(cls, "getNoBackupFilesDir",
+                                                  "()Ljava/io/File;");
   getExternalFilesDir_method = env->GetMethodID(cls, "getExternalFilesDir",
                                                 "(Ljava/lang/String;)Ljava/io/File;");
   getExternalFilesDirs_method = env->GetMethodID(cls, "getExternalFilesDirs",
@@ -35,6 +38,13 @@ void
 Context::Deinitialise(JNIEnv *env) noexcept
 {
   cls.Clear(env);
+}
+
+AllocatedPath
+Context::GetNoBackupFilesDir(JNIEnv *env) noexcept
+{
+  Java::File dir{env, env->CallObjectMethod(Get(), getNoBackupFilesDir_method)};
+  return ToPathChecked(dir.GetAbsolutePathChecked());
 }
 
 AllocatedPath

@@ -359,7 +359,7 @@ protected:
   void DrawTeammate(Canvas &canvas) const noexcept;
   void DrawDistanceRings(Canvas &canvas) const noexcept;
   void DrawContest(Canvas &canvas) noexcept;
-  void DrawTask(Canvas &canvas) noexcept;
+  void DrawTask(Canvas &canvas, bool draw_legs) noexcept;
   void DrawRoute(Canvas &canvas) noexcept;
   void DrawTaskOffTrackIndicator(Canvas &canvas) noexcept;
   void DrawWaves(Canvas &canvas) noexcept;

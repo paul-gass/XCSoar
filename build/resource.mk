@@ -261,16 +261,16 @@ $(TEXT_COMPRESSED): $(DATA)/%.gz: % | $(DATA)/dirstamp
 RESOURCE_FILES =
 
 # Stamp file to track XCSOAR_TESTING state (what actually affects resources.txt)
-# For Android: based on package name (org.xcsoar.testing)
+# For Android: based on package name (org.openglide.nav.testing)
 # For non-Android: based on TESTING flag
 RESOURCE_FLAGS_STAMP = $(TARGET_OUTPUT_DIR)/.resource_flags.stamp
 $(RESOURCE_FLAGS_STAMP): FORCE | $(TARGET_OUTPUT_DIR)/dirstamp
 	@if [ "$(TARGET_IS_ANDROID)" = "y" ]; then \
-		if [ "$(FOSS)" = "y" ]; then pkg=org.xcsoar.foss; \
-		elif [ "$(PLAY)" = "y" ]; then pkg=org.xcsoar.play; \
-		elif [ "$(TESTING)" = "y" ]; then pkg=org.xcsoar.testing; \
-		else pkg=org.xcsoar; fi; \
-		if [ "$$pkg" = "org.xcsoar.testing" ]; then \
+		if [ "$(FOSS)" = "y" ]; then pkg=org.openglide.nav; \
+		elif [ "$(PLAY)" = "y" ]; then pkg=org.openglide.nav.play; \
+		elif [ "$(TESTING)" = "y" ]; then pkg=org.openglide.nav.testing; \
+		else pkg=org.openglide.nav; fi; \
+		if [ "$$pkg" = "org.openglide.nav.testing" ]; then \
 			value=y; \
 		else \
 			value=n; \

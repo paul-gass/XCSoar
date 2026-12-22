@@ -682,6 +682,14 @@ location=1
 
 mode=Nav1
 type=key
+data=5
+event=Setup OpenGlide
+event=Mode default
+label=OpenGlide
+location=4
+
+mode=Nav1
+type=key
 data=6
 event=Calculator
 event=Mode default

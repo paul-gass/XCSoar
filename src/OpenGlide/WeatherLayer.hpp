@@ -1,50 +1,44 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Copyright OpenGlide Project
-
-/**
- * @file WeatherLayer.hpp
- * @brief Map overlay renderer for live weather data.
- *
- * Draws the following layers on XCSoar's map canvas:
- *
- * - Rain radar polygons (semi-transparent blue/purple)
- * - Storm cells with safety buffer (red hatched)
- * - Cumulus fields (subtle green tint)
- * - OGN thermal markers (small rising-arrow icons)
- * - Suggestion line (dashed yellow/green)
- *
- * Each layer can be toggled independently. Stale data (older than
- * the configured threshold) is drawn greyed out with an age label.
- *
- * The renderer reads from the LiveClient's latest ServerResponse
- * and does not make network calls or block.
- */
+// Copyright The XCSoar Project
 
 #pragma once
 
-#include "LiveClient.hpp"
+#include "PlanImport.hpp"
+#include <array>
+#include <memory>
 
 class Canvas;
 class WindowProjection;
+struct PixelRect;
+struct MapLook;
 
 namespace OpenGlide {
 
-/**
- * Render weather polygons and thermal markers on the map.
- *
- * Called from XCSoar's MapWindow::DrawOverlay() path.
- */
-void DrawWeatherOverlay(Canvas &canvas,
-                        const WindowProjection &projection,
-                        const ServerResponse &response);
+struct Layers {
+  std::shared_ptr<const Plan> plan;
+  std::shared_ptr<const Update> live;
+  std::shared_ptr<const Line> accepted;
+  std::shared_ptr<const Line> rest_preview;
+  std::shared_ptr<const Line> rest_accepted;
+  std::shared_ptr<const ClimbZones> rest_climbs;
+  std::array<std::string, 3> climb_status;
+  int64_t rest_preview_until = 0;
+  int64_t rest_climbs_until = 0;
+  unsigned active_index = 0;
+  bool flying = false;
+  bool rain = true, thermals = true, preview = false;
+  bool task_loaded = false;
 
-/**
- * Render the suggestion line (dashed) and accept banner.
- *
- * Called from XCSoar's MapWindow::DrawOverlay() path.
- */
-void DrawSuggestionOverlay(Canvas &canvas,
-                           const WindowProjection &projection,
-                           const Suggestion &suggestion);
+  const ClimbZones &Climbs(int64_t now) const noexcept {
+    return rest_climbs && now < rest_climbs_until ? *rest_climbs : plan->climbs;
+  }
+};
+
+void Publish(Layers layers) noexcept;
+/** Returns whether the planned line replaces the straight racing legs. */
+bool DrawOverlays(Canvas &canvas, const WindowProjection &projection,
+                  const MapLook &look) noexcept;
+void DrawClimbStatus(Canvas &canvas, const PixelRect &bounds,
+                     const MapLook &look) noexcept;
 
 } // namespace OpenGlide

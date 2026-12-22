@@ -7,14 +7,18 @@
 #include "Computer/Settings.hpp"
 #include "Engine/GlideSolvers/GlidePolar.hpp"
 #include "Polar/PolarGlue.hpp"
+#include "Repository/FileType.hpp"
 #include "io/FileLineReader.hpp"
 #include "io/KeyValueFileReader.hpp"
 #include "io/KeyValueFileWriter.hpp"
+#include "system/FileUtil.hpp"
 #include "Units/System.hpp"
 #include "TestUtil.hpp"
 #include "util/StringAPI.hxx"
 #include "util/PrintException.hxx"
 
+#include <filesystem>
+#include <stdexcept>
 #include <stdlib.h>
 
 /* PlaneGlue::FromProfile() reads a pre-6.7 polar; there is none here */
@@ -198,14 +202,59 @@ TestSynchronize()
   ok1(!gp.IsValid());
 }
 
+static void
+TestOpenGlideAircraftLibrary()
+{
+  namespace fs = std::filesystem;
+  const auto previous = fs::current_path();
+  auto folder = previous / "output/TestPlanes-OpenGlide";
+  while (!fs::create_directory(folder))
+    folder += "-next";
+  const struct Cleanup {
+    fs::path previous, folder;
+    ~Cleanup() {
+      std::error_code ignored;
+      fs::current_path(previous, ignored);
+      fs::remove_all(folder, ignored);
+    }
+  } cleanup{previous, folder};
+
+  Plane plane{};
+  ok1(PlaneGlue::ReadFile(plane, Path("test/data/D-4449.xcp")));
+  fs::current_path(folder);
+  plane.type = "ASG-29 (18m)";
+  const auto path = PlaneGlue::ImportedProfilePath(plane.type.c_str());
+  ok1(path.GetBase() == Path("ASG-29 (18m).xcp"));
+  PlaneGlue::WriteFile(plane, path);
+
+  struct Visitor : File::Visitor {
+    bool found = false;
+    void Visit(Path, Path filename) override {
+      found |= filename == Path("ASG-29 (18m).xcp");
+    }
+  } visitor;
+  Directory::VisitSpecificFiles(Path("planes"),
+                                GetFileTypePatterns(FileType::PLANE), visitor, true);
+  ok1(visitor.found);
+  ok1(PlaneGlue::ImportedProfilePath(plane.type.c_str()) == path);
+  const auto collision = PlaneGlue::ImportedProfilePath("ASG-29 (18m):");
+  ok1(collision.GetBase() == Path("ASG-29 (18m)-2.xcp"));
+  Plane loaded{};
+  ok1(PlaneGlue::ReadFile(loaded, path));
+  ok1(loaded.plane_profile_active && loaded.type == plane.type &&
+      loaded.registration == plane.registration);
+  ok1(equals(loaded.polar_shape.reference_mass, plane.polar_shape.reference_mass));
+}
+
 int main()
 try {
-  plan_tests(51);
+  plan_tests(59);
 
   TestReader();
   TestSynchronize();
   TestOverMaxTakeoffMass();
   TestWriter();
+  TestOpenGlideAircraftLibrary();
 
   return exit_status();
 } catch (...) {

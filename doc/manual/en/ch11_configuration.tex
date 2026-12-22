@@ -1270,6 +1270,62 @@ preserve executable permissions; review restored commands before running them.
 
 
 %%%%%%%%%%%%%%%%%%
+\section{Services / OpenGlide}
+
+In OpenGlide Nav, choose \button{Connect}. The default server is
+\url{https://openglide.ai}. Check the server before pairing. Scan
+the QR code or enter the six digits under Settings / Connections on
+the OpenGlide map. Sign in, approve only the code on your own device
+within five minutes, then press \button{Done} on the flight computer.
+
+On the web map, send a completed plan to OpenGlide Nav. The flight
+computer previews the new route on the map while on the ground. Open
+Nav / OpenGlide to review and accept it. When the plan includes a polar,
+accepting also loads that aircraft profile, crew weight and water ballast.
+Check the actual aircraft, weight, ballast and sectors before takeoff.
+The flight computer looks for a terrain map covering the route and for
+regional OpenAIP airspace files in the download repository. The task,
+planned line and downloaded files are available offline.
+For a loaded racing task, the moving map draws the OpenGlide flight
+line between the task sectors. The navigation bearing still points to
+the active task point. AAT tasks also show the legs to the active
+targets in their sectors. At the airfield, Nav / OpenGlide shows the
+forecast used by the planner. It includes the source, mean wind and
+strongest expected climb for the task when available.
+Turquoise areas show where the plan expects to search for a climb.
+Zoom in to see the expected rate of climb and planned exit altitude.
+While circling, the map shows the measured thermal average and height
+to the planned exit. Close to a simulated exit point, a current
+remaining-flight simulation can also show the modelled glide margin
+along the route to the next climb or finish.
+
+\begin{description}
+\item[Share position in flight] Off by default. While flying the
+  matching task with a real GPS fix, the computer sends position,
+  UTC time, GPS altitude, speed, track, wind, MacCready, active point
+  and any AAT target to the paired server every 90 seconds. Ground
+  checks for new tasks send no location.
+\item[Precipitation] Outlines show forecast rain, not a radar image.
+  Live updates for DWD-only plans use a forecast already loaded on the
+  server for the area and time of the flight.
+\item[OGN thermals] Circles mark recent climbs reported by aircraft
+  on the Open Glider Network (ODbL 1.0). They expire after two minutes.
+\item[Route suggestions] After the task starts, OpenGlide asks the server to
+  simulate the remaining flight every twenty minutes. In Nav / OpenGlide,
+  choose \button{Update now} to simulate from a fresh GPS fix and request
+  the latest forecast. Compare the estimated time and arrival altitude.
+  The rest-flight update shares recent completed climbs. The simulation
+  can lower its assumed climb rates when several nearby measurements
+  are consistently below the forecast.
+  \button{Accept route} uses the proposed line on the moving map for racing,
+  or sets and locks the active AAT target. Other task points stay in place.
+  The proposal expires five minutes after the GPS fix or when the active
+  leg changes. Live weather and climb markers expire within two minutes.
+\item[Disconnect] Removes local access. A lost device can also be
+  revoked in Settings / Connections on the web map.
+\end{description}
+
+%%%%%%%%%%%%%%%%%%
 \section{Services / SoaringScoring}
 
 SoaringScoring publishes the task for a competition day and accepts the

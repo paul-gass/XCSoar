@@ -342,6 +342,24 @@ TestWhitespaceHandling()
 }
 
 static void
+TestBounds()
+{
+  char input[] =
+    "name=ALPS.xcm\nuri=https://x/alps\nbbox=4.5,43.4,16.5,49\n"
+    "name=bad.xcm\nuri=https://x/bad\nbbox=10,48,11,47\n"
+    "name=legacy.xcm\nuri=https://x/legacy\n";
+  StringLineReader reader(input);
+  FileRepository repo;
+  ok1(ParseFileRepository(repo, reader));
+  const auto &bounds = repo.FindByName("ALPS.xcm")->bounds;
+  ok1(bounds.IsValid());
+  ok1(bounds.GetWest() == Angle::Degrees(4.5));
+  ok1(bounds.GetNorth() == Angle::Degrees(49));
+  ok1(!repo.FindByName("bad.xcm")->bounds.IsValid());
+  ok1(!repo.FindByName("legacy.xcm")->bounds.IsValid());
+}
+
+static void
 TestFindByName()
 {
   char input[] =
@@ -452,6 +470,7 @@ int main()
     1 +   // TestInvalidFilename
     1 +   // TestInvalidFilenameSlash
     4 +   // TestWhitespaceHandling
+    6 +   // TestBounds
     5 +   // TestFindByName
     3 +   // TestFieldsBeforeName
     7 +   // TestRaspForecastOutOfDate
@@ -473,6 +492,7 @@ int main()
   TestInvalidFilename();
   TestInvalidFilenameSlash();
   TestWhitespaceHandling();
+  TestBounds();
   TestFindByName();
   TestFieldsBeforeName();
   TestRaspForecastOutOfDate();

@@ -7,6 +7,7 @@
 #endif
 #ifdef HAVE_HTTP
 #include "net/client/tim/Glue.hpp"
+#include "OpenGlide/LiveClient.hpp"
 #include "NOTAM/NOTAMGlue.hpp"
 #include "net/http/DownloadManager.hpp"
 #ifdef HAVE_EDL
@@ -35,10 +36,10 @@ NetComponents::NetComponents(EventLoop &event_loop, CurlGlobal &curl,
 #endif
 #ifdef HAVE_HTTP
 # ifdef HAVE_TRACKING
-  ,tim(new TIM::Glue(curl)),
+  ,nav(new OpenGlide::LiveClient(curl)), tim(new TIM::Glue(curl)),
    notam(new NOTAMGlue(notam_settings, curl))
 # else
-  :tim(new TIM::Glue(curl)),
+  :nav(new OpenGlide::LiveClient(curl)), tim(new TIM::Glue(curl)),
    notam(new NOTAMGlue(notam_settings, curl))
 # endif
 # ifdef HAVE_EDL
@@ -88,6 +89,7 @@ NetComponents::BeginShutdown() noexcept
 #endif
 
 #ifdef HAVE_HTTP
+  nav->BeginShutdown();
   if (tim != nullptr)
     tim->BeginShutdown();
 

@@ -16,7 +16,7 @@
 #include <fmt/format.h>
 
 void
-MapWindow::DrawTask(Canvas &canvas) noexcept
+MapWindow::DrawTask(Canvas &canvas, bool draw_legs) noexcept
 {
   if (task == nullptr)
     return;
@@ -58,7 +58,10 @@ MapWindow::DrawTask(Canvas &canvas) noexcept
                           Basic().GetLocationOrInvalid());
     tpv.SetTaskFinished(Calculated().task_stats.task_finished);
     TaskRenderer dv(tpv, render_projection.GetScreenBounds());
-    dv.Draw(*task);
+    if (task->GetType() == TaskType::ORDERED)
+      dv.Draw(static_cast<const OrderedTask &>(*task), draw_legs);
+    else
+      dv.Draw(*task);
   }
 
   if (draw_route)

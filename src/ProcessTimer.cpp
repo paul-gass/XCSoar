@@ -38,6 +38,7 @@
 
 #ifdef HAVE_HTTP
 #include "NOTAM/NOTAMGlue.hpp"
+#include "OpenGlide/OpenGlide.hpp"
 #endif
 
 #ifdef __APPLE__
@@ -414,6 +415,7 @@ ProcessTimer() noexcept
 #endif
 
 #ifdef HAVE_HTTP
+    OpenGlide::OnTimer();
     if (net_components->tim != nullptr &&
         CommonInterface::GetComputerSettings().weather.enable_tim)
       net_components->tim->OnTimer(CommonInterface::Basic());

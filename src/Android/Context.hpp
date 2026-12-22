@@ -20,6 +20,7 @@ public:
 
   using Java::GlobalObject::GlobalObject;
 
+  AllocatedPath GetNoBackupFilesDir(JNIEnv *env) noexcept;
   AllocatedPath GetExternalFilesDir(JNIEnv *env) noexcept;
   std::forward_list<AllocatedPath> GetExternalFilesDirs(JNIEnv *env) const noexcept;
   std::forward_list<AllocatedPath> GetExternalMediaDirs(JNIEnv *env) const noexcept;

@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The XCSoar Project
 
+#include "OpenGlide/TaskBridge.hpp"
+#include "Engine/Task/TaskManager.hpp"
+#include "Engine/Waypoint/Waypoints.hpp"
+#include <ctime>
 #include "Engine/Task/ObservationZones/CylinderZone.hpp"
 #include "Engine/Task/ObservationZones/KeyholeZone.hpp"
 #include "Engine/Task/ObservationZones/LineSectorZone.hpp"
@@ -320,12 +324,65 @@ TestCupTaskQR()
   ok1(!EncodeCupTaskQRText(keyhole));
 }
 
+// These are the point types and observation zones sent by OpenGlide.
+static void
+TestOpenGlideTask()
+{
+  for (const bool aat : {false, true}) {
+    std::string xml = R"(<?xml version="1.0" encoding="UTF-8"?>)";
+    xml += aat ? R"(<Task aat_min_time="7200" type="AAT">)"
+               : R"(<Task type="RT">)";
+    xml += R"(<Point type="Start"><Waypoint name="A" id="0" altitude="500">
+      <Location longitude="14.0" latitude="47.0"/></Waypoint>
+      <ObservationZone type="Line" length="5000"/></Point>)";
+    xml += aat ? R"(<Point type="Area">)" : R"(<Point type="Turn">)";
+    xml += R"(<Waypoint name="B" id="0" altitude="600">
+      <Location longitude="14.4" latitude="47.2"/></Waypoint>
+      <ObservationZone type="Cylinder" radius="5000"/></Point>
+      <Point type="Finish"><Waypoint name="C" id="0" altitude="400">
+      <Location longitude="14.6" latitude="47.0"/></Waypoint>
+      <ObservationZone type="Line" length="1000"/></Point></Task>)";
+    auto task = DecodeXCSoarTaskQRText(xml, task_behaviour);
+    task->UpdateGeometry();
+    ok1(task->TaskSize() == 3);
+    ok1(!IsError(task->CheckTask()));
+    ok1((task->GetAATTaskPoint(1) != nullptr) == aat);
+    Waypoints points;
+    TaskManager manager(task_behaviour, points);
+    manager.Commit(*task);
+    manager.SetActiveTaskPoint(1);
+    auto leg = OpenGlide::CurrentLeg(manager, *task);
+    ok1(leg && leg->index == 1 && leg->target.has_value() == aat);
+    if (aat) {
+      ok1(task->GetOrderedTaskSettings().aat_min_time.count() == 7200);
+      const auto old = MakeGeoPoint(14.4, 47.2);
+      const auto next = MakeGeoPoint(14.41, 47.2);
+      OpenGlide::Suggestion proposal{true, 1, 40, std::time(nullptr) - 5,
+                                     {MakeGeoPoint(14.2, 47.1), next}};
+      ok1(!OpenGlide::AcceptTarget(manager, *task, proposal, old));
+      proposal.expires += 120;
+      proposal.line[1] = MakeGeoPoint(15, 48);
+      ok1(!OpenGlide::AcceptTarget(manager, *task, proposal, old));
+      proposal.line[1] = next;
+      ok1(OpenGlide::AcceptTarget(manager, *task, proposal, old));
+      auto *area = manager.GetOrderedTask().GetAATTaskPoint(1);
+      ok1(area && area->IsTargetLocked() && area->GetTarget() == next);
+      ok1(!OpenGlide::AcceptTarget(manager, *task, proposal, old));
+      manager.SetActiveTaskPoint(2);
+      ok1(!OpenGlide::AcceptTarget(manager, *task, proposal, next));
+    }
+    manager.Abort();
+    ok1(!OpenGlide::CurrentLeg(manager, *task));
+  }
+}
+
 static void
 TestAll()
 {
   TestTaskSave();
   TestTaskQR();
   TestCupTaskQR();
+  TestOpenGlideTask();
 }
 
 int
@@ -333,7 +390,7 @@ main()
 {
   Directory::Create(Path{"output/results"});
 
-  plan_tests(11 + 13 + 23);
+  plan_tests(11 + 13 + 23 + 17);
   task_behaviour.SetDefaults();
   ordered_task_settings.SetDefaults();
   TestAll();

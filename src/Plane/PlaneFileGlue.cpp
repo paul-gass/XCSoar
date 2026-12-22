@@ -20,6 +20,7 @@
 #include <fmt/format.h>
 
 #include <cmath>
+#include <stdexcept>
 
 static bool
 ReadPolar(const char *string, Plane &plane) noexcept
@@ -251,19 +252,43 @@ PlaneGlue::FindByRegistration(const char *registration)
 
 /**
  * Strip characters that are unsafe for use in filenames.
- * Only alphanumeric, dash and underscore are kept.
+ * Model labels can also retain spaces and parentheses.
  */
 static std::string
-SanitizeFilename(const char *s) noexcept
+SanitizeFilename(const char *s, bool model = false) noexcept
 {
   std::string result;
   for (; *s != '\0'; ++s) {
     char c = *s;
     if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') ||
-        (c >= '0' && c <= '9') || c == '-' || c == '_')
+        (c >= '0' && c <= '9') || c == '-' || c == '_' ||
+        (model && (c == ' ' || c == '(' || c == ')')))
       result += c;
   }
   return result;
+}
+
+AllocatedPath
+PlaneGlue::ImportedProfilePath(const char *type)
+{
+  const auto dir = AllocatedPath::Build(
+    LocalPath(GetFileTypeDefaultDir(FileType::PLANE)), "OpenGlide");
+  const auto name = SanitizeFilename(type, true);
+  if (name.find_first_not_of(' ') == name.npos)
+    throw std::invalid_argument("Missing aircraft model");
+
+  for (unsigned n = 1; n <= 99; ++n) {
+    const auto filename = n == 1 ? fmt::format("{}.xcp", name)
+      : fmt::format("{}-{}.xcp", name, n);
+    auto path = AllocatedPath::Build(dir, filename.c_str());
+    if (!File::ExistsAny(path))
+      return path;
+
+    Plane current{};
+    if (File::Exists(path) && ReadFile(current, path) && current.type.equals(type))
+      return path;
+  }
+  throw std::runtime_error("No path available for OpenGlide aircraft");
 }
 
 AllocatedPath

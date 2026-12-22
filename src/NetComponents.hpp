@@ -16,6 +16,7 @@ class CurlGlobal;
 class TrackingGlue;
 namespace TIM { class Glue; }
 class NOTAMGlue;
+namespace OpenGlide { class LiveClient; }
 #ifdef HAVE_EDL
 namespace EDL { class DownloadGlue; }
 #endif
@@ -41,6 +42,7 @@ struct NetComponents {
 #endif
 
 #ifdef HAVE_HTTP
+  const std::unique_ptr<OpenGlide::LiveClient> nav;
   const std::unique_ptr<TIM::Glue> tim;
   const std::unique_ptr<NOTAMGlue> notam;
 # ifdef HAVE_EDL

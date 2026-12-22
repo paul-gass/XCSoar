@@ -26,6 +26,7 @@ https://xcsoar.readthedocs.io/en/latest/input_events.html
 */
 
 #include "InputEvents.hpp"
+#include "OpenGlide/OpenGlide.hpp"
 #include "Protection.hpp"
 #include "UIState.hpp"
 #include "Computer/Settings.hpp"
@@ -601,6 +602,10 @@ InputEvents::eventSetup(const char *misc)
 {
   if (StringIsEqual(misc, "Basic"))
     dlgBasicSettingsShowModal();
+#ifdef HAVE_HTTP
+  else if (StringIsEqual(misc, "OpenGlide"))
+    OpenGlide::ShowStatus();
+#endif
   else if (StringIsEqual(misc, "Wind"))
     ShowWindSettingsDialog();
   else if (StringIsEqual(misc, "System"))

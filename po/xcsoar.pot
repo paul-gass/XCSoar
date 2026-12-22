@@ -11581,3 +11581,246 @@ msgstr ""
 
 msgid "[DEL]"
 msgstr ""
+
+msgid "OpenGlide disconnected"
+msgstr ""
+
+msgid "New task in Nav / OpenGlide"
+msgstr ""
+
+msgid "Route suggestion in Nav / OpenGlide"
+msgstr ""
+
+msgid "Send a plan from the OpenGlide map first."
+msgstr ""
+
+msgid "Replace the task? Check aircraft, ballast and sectors separately."
+msgstr ""
+
+msgid "Load task"
+msgstr ""
+
+msgid "OpenGlide task loaded"
+msgstr ""
+
+msgid "Load task and aircraft settings?"
+msgstr ""
+
+msgid "No offline map for the full OpenGlide route"
+msgstr ""
+
+msgid "OpenGlide airspace files unavailable"
+msgstr ""
+
+msgid "OpenGlide offline data download failed"
+msgstr ""
+
+msgid "No matching OpenGlide task"
+msgstr ""
+
+msgid "Live updates disabled"
+msgstr ""
+
+msgid "No current update. Check GPS and internet."
+msgstr ""
+
+msgid "Time since last update:"
+msgstr ""
+
+msgid "Update age:"
+msgstr ""
+
+msgid "Weather unavailable"
+msgstr ""
+
+msgid "Forecast download age:"
+msgstr ""
+
+msgid "Planning forecast"
+msgstr ""
+
+msgid "Planned climb areas"
+msgstr ""
+
+msgid "No planned climb areas"
+msgstr ""
+
+msgid "Peak forecast climb"
+msgstr ""
+
+msgid "Check for new task"
+msgstr ""
+
+msgid "Estimated gain:"
+msgstr ""
+
+msgid "Valid for:"
+msgstr ""
+
+msgid "Check terrain, airspace and weather independently."
+msgstr ""
+
+msgid "Set and lock AAT target"
+msgstr ""
+
+msgid "Show route"
+msgstr ""
+
+msgid "Suggestion expired"
+msgstr ""
+
+msgid "Connect in Settings / Services / OpenGlide."
+msgstr ""
+
+msgid "Check connection, task and local storage."
+msgstr ""
+
+msgid "Approve this code on the OpenGlide map under Settings / Connections within five minutes. Then press Done."
+msgstr ""
+
+msgid "Enter the HTTPS address of your OpenGlide server."
+msgstr ""
+
+msgid "Waiting for approval"
+msgstr ""
+
+msgid "Connected. Load your task in Nav / OpenGlide."
+msgstr ""
+
+msgid "Disconnect OpenGlide and remove saved access?"
+msgstr ""
+
+msgid "Revoke this device on the OpenGlide map too."
+msgstr ""
+
+msgid "Check server, connection and pairing code."
+msgstr ""
+
+msgid "HTTPS address without path"
+msgstr ""
+
+msgid "Connect"
+msgstr ""
+
+msgid "Share position in flight"
+msgstr ""
+
+msgid "Every 90 seconds, send GPS position, altitude, speed, track, wind, MacCready and task progress to OpenGlide."
+msgstr ""
+
+msgid "Precipitation"
+msgstr ""
+
+msgid "Show forecast precipitation outlines."
+msgstr ""
+
+msgid "OGN thermals"
+msgstr ""
+
+msgid "Recent climbs © Open Glider Network (ODbL 1.0)."
+msgstr ""
+
+msgid "Route suggestions"
+msgstr ""
+
+msgid "Preview route changes. AAT targets require confirmation."
+msgstr ""
+
+msgid "Cannot save OpenGlide settings."
+msgstr ""
+
+msgid "OpenGlide"
+msgstr ""
+
+msgid "Route could not be evaluated"
+msgstr ""
+
+msgid "Finish not reached in simulation"
+msgstr ""
+
+msgid "Finish not reached in weaker weather"
+msgstr ""
+
+msgid "Rest flight requires an active task leg"
+msgstr ""
+
+msgid "Route suggestions are disabled"
+msgstr ""
+
+msgid "Calculating the rest of the flight…"
+msgstr ""
+
+msgid "Using a saved forecast"
+msgstr ""
+
+msgid "Position used:"
+msgstr ""
+
+msgid "Current route"
+msgstr ""
+
+msgid "Proposed route"
+msgstr ""
+
+msgid "Route already accepted or expired"
+msgstr ""
+
+msgid "No better route found"
+msgstr ""
+
+msgid "Terrain coverage unavailable"
+msgstr ""
+
+msgid "Server busy. Retrying shortly."
+msgstr ""
+
+msgid "Rest flight calculation unavailable"
+msgstr ""
+
+msgid "No rest flight calculation yet"
+msgstr ""
+
+msgid "Accept route"
+msgstr ""
+
+msgid "Update now"
+msgstr ""
+
+msgid "Measuring climb…"
+msgstr ""
+
+msgid "Outside a planned climb area"
+msgstr ""
+
+msgid "Forecast climb area"
+msgstr ""
+
+msgid "Limited reserve in plan"
+msgstr ""
+
+msgid "Plan climb"
+msgstr ""
+
+msgid "Planned exit"
+msgstr ""
+
+msgid "To planned exit"
+msgstr ""
+
+msgid "Planned exit height reached"
+msgstr ""
+
+msgid "Model glide reserve"
+msgstr ""
+
+msgid "Climb below plan"
+msgstr ""
+
+msgid "Observed / forecast climb"
+msgstr ""
+
+msgid "Climb assumption"
+msgstr ""
+
+msgid "Preview route changes. Recent climbs help adjust the forecast."
+msgstr ""

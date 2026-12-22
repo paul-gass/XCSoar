@@ -6,6 +6,7 @@
 #include "io/LineReader.hpp"
 #include "util/StringStrip.hxx"
 #include "util/HexString.hpp"
+#include "util/StringParser.hxx"
 #include "system/Path.hpp"
 
 /**
@@ -51,6 +52,28 @@ Commit(FileRepository &repository, AvailableFile &file)
   return true;
 }
 
+static GeoBounds
+ParseBounds(const char *value) noexcept
+{
+  StringParser parser(value);
+  std::array<double, 4> coordinates;
+  for (size_t i = 0; i < coordinates.size(); ++i) {
+    if (i != 0 && !parser.SkipMatch(','))
+      return GeoBounds::Invalid();
+    const auto coordinate = parser.ReadDouble();
+    if (!coordinate)
+      return GeoBounds::Invalid();
+    coordinates[i] = *coordinate;
+  }
+  const auto [west, south, east, north] = coordinates;
+  if (!parser.IsEmpty() ||
+      !(-180 <= west && west < east && east <= 180 &&
+        -90 <= south && south < north && north <= 90))
+    return GeoBounds::Invalid();
+  return {{Angle::Degrees(west), Angle::Degrees(north)},
+          {Angle::Degrees(east), Angle::Degrees(south)}};
+}
+
 bool
 ParseFileRepository(FileRepository &repository, NLineReader &reader)
 {
@@ -80,6 +103,8 @@ ParseFileRepository(FileRepository &repository, NLineReader &reader)
       file.description.assign(value);
     } else if (StringIsEqual(name, "area")) {
       file.area = value;
+    } else if (StringIsEqual(name, "bbox")) {
+      file.bounds = ParseBounds(value);
     } else if (StringIsEqual(name, "type")) {
       if (StringIsEqual(value, "airspace"))
         file.type = FileType::AIRSPACE;
